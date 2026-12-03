@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Rose For You</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe4ec, #fbd0df, #fff0f5);
+  color: #9d4565;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 18px 60px;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #b66b85;
+  margin-bottom: 30px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  margin: 35px auto;
+  width: min(310px, 90vw);
+  height: 210px;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 155px;
+  background: #f4a8c0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px #b65b7830;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f8c2d2;
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  z-index: 3;
+  transition: transform 0.7s ease;
+  transform-origin: top;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ed91ae;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+  border-radius: 0 0 8px 8px;
+}
+
+.letter {
+  position: absolute;
+  width: 88%;
+  height: 125px;
+  left: 6%;
+  bottom: 12px;
+  background: #fffafc;
+  border-radius: 5px;
+  padding: 15px;
+  z-index: 1;
+  transition: transform 0.8s ease;
+  box-shadow: 0 2px 8px #a34d6820;
+}
+
+.envelope.open .letter {
+  transform: translateY(-105px);
+}
+
+.letter p {
+  font-size: 0.9rem;
+  margin: 5px;
+}
+
+.open-hint {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #a65b76;
+}
+
+/* LETTER */
+
+.full-letter {
+  display: none;
+  background: #fff9fc;
+  border: 1px solid #f4cada;
+  border-radius: 15px;
+  padding: 25px 22px;
+  margin: 30px auto;
+  line-height: 1.8;
+  box-shadow: 0 8px 25px #b65b781c;
+  animation: fadeIn 1s ease;
+}
+
+.full-letter.show {
+  display: block;
+}
+
+.full-letter h2 {
+  color: #c05b80;
+}
+
+/* ROSE SECTION */
+
+.rose-section {
+  margin: 35px auto;
+  min-height: 330px;
+}
+
+.rose {
+  width: 230px;
+  height: 290px;
+  display: block;
+  margin: 0 auto;
+  opacity: 0;
+  transform: scale(0.15) translateY(35px);
+  transform-origin: center bottom;
+  transition:
+    opacity 1.4s ease,
+    transform 1.5s cubic-bezier(.2,.8,.25,1);
+  filter: drop-shadow(0 12px 12px #a9476b30);
+}
+
+.rose.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.rose-caption {
+  opacity: 0;
+  transition: opacity 1s ease 1s;
+  font-style: italic;
+  color: #bd6687;
+}
+
+.rose-caption.show {
+  opacity: 1;
+}
+
+/* MUSIC */
+
+.music-button {
+  border: none;
+  border-radius: 25px;
+  background: #d9789b;
+  color: white;
+  padding: 12px 22px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 20px;
+  font-family: inherit;
+}
+
+.music-button:hover {
+  background: #c75e86;
+}
+
+/* FALLING PETALS */
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: #e78eae;
+  pointer-events: none;
+  z-index: 10;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer {
+  margin-top: 45px;
+  font-size: 0.8rem;
+  color: #b87991;
+}
+
+@media (max-width: 400px) {
+  main {
+    padding-top: 25px;
+  }
+
+  .full-letter {
+    padding: 20px 16px;
+  }
+
+  .rose {
+    width: 210px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<h1>A Rose For You 🌷</h1>
+<p class="subtitle">A little something made with love.</p>
+
+<!-- ENVELOPE -->
+
+<div class="envelope-area" id="envelopeArea" onclick="openLetter()">
+  <div class="envelope" id="envelope">
+    <div class="letter">
+      <p>To my Cassy ♡</p>
+      <p>Open me...</p>
+    </div>
+  </div>
+</div>
+
+<p class="open-hint" id="hint">
+  Tap the envelope to open your letter.
+</p>
+
+<!-- LETTER -->
+
+<section class="full-letter" id="fullLetter">
+  <h2>To my Beautiful Cassy ♡</h2>
+
+  <p>
+    To my wonderful, beautiful, and amazing girl, 
+    my love, my sweetheart, my sunshine, my everything.
+    I made this for you to show my love and appreciation for you.
+  </p>
+
+  <p>
+    I know that I've already made so many of these things for you,
+    and it may be that you're getting tired of them, but it's the
+    way I know how to make give gifts for you, as you know that I'm not
+    that skilled with arts and crafts unlike you and I'm little tight on money,
+    but I don't want you to think that I'm just not gonna find a way to
+    give you gifts.
+  </p>
+
+  <p>
+    I hope this little rose makes you smile. I know it's not much,
+    but I hope it shows you how much I love you and care for you.
+  </p>
+
+  <p>With love,</p>
+  <p><strong>Your Lover ♡ </strong></p>
+</section>
+
+<!-- ILLUSTRATED ROSE -->
+
+<section class="rose-section">
+
+<svg class="rose" id="rose"
+     viewBox="0 0 240 300"
+     xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#285e3d"/>
+    <stop offset="45%" stop-color="#6caa70"/>
+    <stop offset="100%" stop-color="#367448"/>
+  </linearGradient>
+
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#a7d28c"/>
+    <stop offset="50%" stop-color="#579967"/>
+    <stop offset="100%" stop-color="#286344"/>
+  </linearGradient>
+
+  <linearGradient id="outerPetal" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0%" stop-color="#ffd0df"/>
+    <stop offset="35%" stop-color="#f38bab"/>
+    <stop offset="100%" stop-color="#b83265"/>
+  </linearGradient>
+
+  <linearGradient id="middlePetal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffe0e9"/>
+    <stop offset="45%" stop-color="#f28aab"/>
+    <stop offset="100%" stop-color="#d34c7b"/>
+  </linearGradient>
+
+  <linearGradient id="innerPetal" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0%" stop-color="#ffb4cd"/>
+    <stop offset="50%" stop-color="#e95c8c"/>
+    <stop offset="100%" stop-color="#a92759"/>
+  </linearGradient>
+
+  <radialGradient id="center">
+    <stop offset="0%" stop-color="#8e174b"/>
+    <stop offset="65%" stop-color="#c42e68"/>
+    <stop offset="100%" stop-color="#ef729d"/>
+  </radialGradient>
+
+</defs>
+
+<!-- STEM -->
+
+<path d="M120 153 Q118 213 130 280"
+      fill="none"
+      stroke="url(#stem)"
+      stroke-width="7"
+      stroke-linecap="round"/>
+
+<!-- THORNS -->
+
+<path d="M123 217 L110 209 L124 225Z" fill="#397448"/>
+<path d="M125 251 L139 242 L127 260Z" fill="#397448"/>
+
+<!-- LEAVES -->
+
+<path d="M121 211
+C91 174 49 172 39 192
+C56 225 91 229 121 211Z"
+      fill="url(#leaf)"
+      stroke="#397448"
+      stroke-width="1.5"/>
+
+<path d="M48 191 Q81 205 117 211"
+      fill="none"
+      stroke="#c0dfa0"
+      stroke-width="2"
+      stroke-linecap="round"/>
+
+<path d="M125 246
+C151 204 190 199 202 218
+C190 250 158 261 125 246Z"
+      fill="url(#leaf)"
+      stroke="#397448"
+      stroke-width="1.5"/>
+
+<path d="M132 244 Q164 229 193 218"
+      fill="none"
+      stroke="#c0dfa0"
+      stroke-width="2"
+      stroke-linecap="round"/>
+
+<!-- CALYX -->
+
+<path d="M88 145
+Q100 157 119 155
+Q142 156 153 141
+Q145 169 121 176
+Q99 168 88 145Z"
+      fill="#397e4c"/>
+
+<path d="M107 159 L92 181 L116 170Z" fill="#559b61"/>
+<path d="M133 158 L151 179 L128 170Z" fill="#559b61"/>
+
+<!-- OUTER LEFT PETAL -->
+
+<path d="M119 147
+C73 164 34 133 42 94
+C46 68 68 54 89 66
+C70 84 78 118 119 147Z"
+      fill="url(#outerPetal)"
+      stroke="#d45a83"
+      stroke-width="1"/>
+
+<!-- OUTER RIGHT PETAL -->
+
+<path d="M119 147
+C164 163 207 132 196 94
+C190 65 169 54 148 67
+C171 89 161 122 119 147Z"
+      fill="url(#outerPetal)"
+      stroke="#d45a83"
+      stroke-width="1"/>
+
+<!-- BACK TOP PETAL -->
+
+<path d="M85 111
+C59 81 75 39 106 42
+C119 16 160 34 163 62
+C168 88 145 110 119 126Z"
+      fill="url(#middlePetal)"
+      stroke="#dc6a91"
+      stroke-width="1"/>
+
+<!-- LEFT CURLING PETAL -->
+
+<path d="M113 132
+C78 128 63 101 78 76
+C91 56 113 65 121 87
+C103 81 95 102 113 132Z"
+      fill="#f9a5bd"
+      stroke="#d85b84"
+      stroke-width="1"/>
+
+<!-- RIGHT CURLING PETAL -->
+
+<path d="M122 132
+C157 130 176 102 159 77
+C147 57 127 67 120 89
+C140 81 147 104 122 132Z"
+      fill="#ee83a5"
+      stroke="#d85b84"
+      stroke-width="1"/>
+
+<!-- FRONT LOWER PETAL -->
+
+<path d="M79 119
+C54 108 56 77 80 69
+C93 65 105 78 109 94
+C96 91 84 105 79 119Z"
+      fill="url(#middlePetal)"
+      stroke="#d85b84"
+      stroke-width="1"/>
+
+<path d="M159 119
+C184 107 182 77 158 69
+C145 65 133 78 129 94
+C143 91 154 105 159 119Z"
+      fill="url(#middlePetal)"
+      stroke="#d85b84"
+      stroke-width="1"/>
+
+<!-- CENTER CUP -->
+
+<path d="M88 115
+C81 95 96 74 115 78
+C128 64 149 78 148 97
+C158 113 142 132 120 134
+C100 135 84 128 88 115Z"
+      fill="url(#innerPetal)"
+      stroke="#cf4c7c"
+      stroke-width="1"/>
+
+<!-- INNER FOLDED PETAL -->
+
+<path d="M100 110
+C90 93 106 77 120 87
+C137 78 149 97 137 112
+C128 124 108 125 100 110Z"
+      fill="#f78aaa"/>
+
+<!-- ROSE HEART -->
+
+<path d="M111 105
+C102 94 113 83 124 89
+C137 91 139 106 128 113
+C117 121 104 112 112 102
+C118 95 128 100 125 106"
+      fill="none"
+      stroke="#a92056"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+<!-- PETAL HIGHLIGHTS -->
+
+<path d="M55 93 Q58 70 79 69"
+      fill="none"
+      stroke="#ffe1e9"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.8"/>
+
+<path d="M163 74 Q184 80 182 99"
+      fill="none"
+      stroke="#ffd8e4"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.8"/>
+
+<path d="M95 53 Q110 39 126 51"
+      fill="none"
+      stroke="#ffe7ee"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.8"/>
+
+<path d="M100 132 Q119 142 139 129"
+      fill="none"
+      stroke="#ffd0df"
+      stroke-width="2"
+      opacity="0.6"/>
+
+</svg>
+
+<p class="rose-caption" id="roseCaption">
+  A rose, just for you. ♡
+</p>
+
+</section>
+
+<!-- MUSIC -->
+
+<button class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()">
+  ♫ Play music
+</button>
+
+<footer>Made with love ♡</footer>
+
+</main>
+
+<script>
+let opened = false;
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const notes = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23
+];
+
+/* OPEN LETTER */
+
+function openLetter() {
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("fullLetter").classList.add("show");
+  document.getElementById("rose").classList.add("show");
+  document.getElementById("roseCaption").classList.add("show");
+
+  document.getElementById("hint").textContent =
+    "A little surprise for you ♡";
+
+  document.getElementById("envelopeArea").onclick = null;
+}
+
+/* FALLING PETALS */
+
+function createPetal() {
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.textContent = "✿";
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (12 + Math.random() * 15) + "px";
+  petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 10000);
+}
+
+setInterval(createPetal, 900);
+
+/* MUSIC */
+
+function playNote() {
+  if (!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value =
+    notes[noteIndex % notes.length];
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.045,
+    audioContext.currentTime + 0.1
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 0.7
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.75);
+
+  noteIndex++;
+}
+
+async function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (!audioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      button.textContent = "Music unavailable";
+      return;
+    }
+
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
+  musicPlaying = !musicPlaying;
+
+  if (musicPlaying) {
+    playNote();
+    musicTimer = setInterval(playNote, 650);
+    button.textContent = "♫ Pause music";
+  } else {
+    clearInterval(musicTimer);
+    button.textContent = "♫ Play music";
+  }
+}
+</script>
+
+</body>
+</html>
